@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/ProjectLayout.astro
 title: "Web Writing Tool"
-description: "AI記事作成からWordPress投稿・Discord通知までをつなぐ制作支援ツール。Blazorと.NETで実装し、VPS上の本番環境で公開しています。"
+description: "AI記事作成からWordPress投稿・Discord通知までをつなぐ制作支援ツール。Blazorと.NETで実装し、VPS上の本番環境で運用しています。"
 tags: ["Blazor Web App", "ASP.NET Core", "EF Core", "PostgreSQL", "Docker", "Caddy", "Gemini", "WordPress"]
 ---
 
@@ -19,8 +19,8 @@ import WebWritingAppMockup from '../../components/WebWritingAppMockup.astro';
     'SEO・CMS実務の課題を題材に、要件と完了条件を定義してから実装',
     '要件、画面、データ、外部連携、運用をdocs/の設計書として公開',
     'Identity認証、記事管理、AI生成ジョブ、検索連携、WordPress投稿、Discord通知を実装',
-    'Docker Compose + CaddyでVPS上に公開。CI成功後、PRで承認したコミットを自動で本番へ反映',
-    '登録不要のゲストログインを実装し、外部APIに接続しないサンプル応答で主要フローを体験可能',
+    'Docker Compose + CaddyでVPS上に構築。CI成功後、PRで承認したコミットを自動で本番へ反映',
+    '登録不要のゲストログインを実装。外部APIには接続せず、サンプル応答で主要フローが動く設計',
     'GitHub Actionsでビルド、テスト、Playwright E2E、Docker Container Smoke Testsを検証',
   ]}
   evidence={[
@@ -100,7 +100,7 @@ Docker Composeでは`caddy`だけが80/443を公開し、PostgreSQLとアプリ�
 
 ## ゲストログインの設計
 
-公開環境は誰でも試せるようにしつつ、外部APIの費用発生や不正利用、WordPress・Discordへの意図しない送信は防ぐ必要があります。そこで、ゲストも通常ユーザーと同じ画面・処理を使い、外部との接続だけをサンプル応答へ切り替える設計にしました。
+登録不要で使えるゲストログインでは、外部APIの費用発生や不正利用、WordPress・Discordへの意図しない送信を防ぐ必要があります。そこで、ゲストも通常ユーザーと同じ画面・処理を使い、外部との接続だけをサンプル応答へ切り替える設計にしました。
 
 - 登録不要のゲストログインにもCSRF検証とログイン用のレート制限を適用し、Admin権限を持たない一般ユーザーとして作成
 - 外部APIクライアントをユーザー単位でサンプル応答へ切り替え、Gemini・検索API・X API・WordPress・Discordの実APIには接続しない。バックグラウンドジョブでは、Cookieや入力内容に頼らず、DBに保存したジョブ所有者の情報からゲストかどうかを判定
