@@ -1,6 +1,6 @@
 ---
 import type { Project } from '../data/projects';
-import { demoAccessLabels } from '../data/projects';
+import { demoAccess } from '../data/projects';
 import ProjectThumbnail from './ProjectThumbnail.astro';
 import { withBase } from '../utils/paths';
 
@@ -19,9 +19,7 @@ const Heading = as;
   <ProjectThumbnail preview={project.preview} />
   <div class="project-card__meta">
     <p class="project-card__category">{project.category}</p>
-    <span class:list={['access-badge', `access-badge--${project.demo.access}`]}>
-      {demoAccessLabels[project.demo.access]}
-    </span>
+    <span class="access-badge">{demoAccess.label}</span>
   </div>
   <Heading class="project-card__title">{project.title}</Heading>
   <p class="project-card__summary">{project.summary}</p>

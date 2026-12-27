@@ -1,7 +1,7 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
-import { demoAccessLabels, projects } from '../data/projects';
+import { demoAccess, projects } from '../data/projects';
 import { withBase } from '../utils/paths';
 
 const { frontmatter, headings = [] } = Astro.props as {
@@ -10,7 +10,7 @@ const { frontmatter, headings = [] } = Astro.props as {
 };
 const tags = frontmatter.tags ?? [];
 
-// デモ・リポジトリ・設計資料の入口はカードと同じ作品データから引き、URLの二重管理を避ける
+// リポジトリ・設計資料の入口はカードと同じ作品データから引き、URLの二重管理を避ける
 const normalizePath = (path: string) => path.replace(/\/+$/, '');
 const project = projects.find((item) => normalizePath(withBase(item.slug)) === normalizePath(Astro.url.pathname));
 if (!project) {
@@ -39,17 +39,14 @@ const breadcrumbs = [
         <h1 class="project-hero__title">{frontmatter.title}</h1>
         <p class="project-hero__summary">{frontmatter.description}</p>
 
-        {/* 読み手が最初に試したいデモを、プレビューや本文より前に置く */}
+        {/* 実装と設計を確かめる入口を、プレビューや本文より前に置く */}
         <div class="project-hero__actions">
-          <a class="button button--primary" href={project.demo.url} target="_blank" rel="noreferrer">デモを試す</a>
           <a class="button button--ghost" href={project.repo} target="_blank" rel="noreferrer">GitHub</a>
           <a class="button button--ghost" href={project.docs} target="_blank" rel="noreferrer">設計資料</a>
         </div>
         <p class="project-hero__access">
-          <span class:list={['access-badge', `access-badge--${project.demo.access}`]}>
-            {demoAccessLabels[project.demo.access]}
-          </span>
-          <span>{project.demo.note}</span>
+          <span class="access-badge">{demoAccess.label}</span>
+          <span>{demoAccess.note}</span>
         </p>
 
         <dl class="project-hero__facts">

@@ -17,7 +17,7 @@ import ProjectEvidence from '../../components/ProjectEvidence.astro';
   highlights={[
     '要件定義書・基本設計書・画面定義・テストケースをdocs/として公開し、仕様を起点に実装・検証',
     '認証、健康ログ、予定、通院履歴、画像保存を一つのWebアプリで管理',
-    'Azure App Service、Azure SQL、Key Vaultを使う構成で本番公開',
+    'Azure App Service、Azure SQL、Key Vaultを使う構成で本番運用',
     'ビルド、テスト、フォーマット、Playwright E2E、デプロイ後スモークテストを自動検証',
     'Migration、機密情報、Data Protection、ロールバックまで運用手順を設計',
   ]}
@@ -80,11 +80,11 @@ import ProjectEvidence from '../../components/ProjectEvidence.astro';
 
 READMEに記録した判断と、その判断で引き受けた制約です。
 
-### 無料枠を前提にAzureで公開する
+### 無料枠を前提にAzureで運用する
 
-App Service（Linux / Free F1）とAzure SQL Database（free offer）を使い、ポートフォリオとして公開し続けられるコストに抑えています。リソースを作る前にBudget Alertを設定し、月500〜1,000円を目安に通知を受け取ります。
+App Service（Linux / Free F1）とAzure SQL Database（free offer）を使い、ポートフォリオとして運用し続けられるコストに抑えています。リソースを作る前にBudget Alertを設定し、月500〜1,000円を目安に通知を受け取ります。
 
-- **優先したこと**: 継続して公開できるコストと、App Service・Azure SQL・Key Vault・Managed Identityという本番に近い構成の両立
+- **優先したこと**: 継続して運用できるコストと、App Service・Azure SQL・Key Vault・Managed Identityという本番に近い構成の両立
 - **引き受けた制約**: SLAやスケールアウトはない。アクセスが途切れた後は、初回表示やDBの再開待ちに時間がかかる。常時安定稼働が必要になったら、App ServiceをBasic以上へ、DBを有料の構成へ切り替える
 
 ### 機密情報はKey VaultとManaged Identityで扱う

@@ -2,29 +2,33 @@ import { test, expect } from '@playwright/test';
 
 /**
  * 作品の見せ方のテスト。
- * 読み手が作品の画面・用途・デモの入口へ早くたどり着けることと、
+ * 読み手が作品の画面・用途・実装や設計の入口へ早くたどり着けること、
+ * デモは限定公開と案内し、直接のリンクを載せないこと、
  * 作品ページの冒頭の入口や目次が壊れていないことを検証する。
  */
 const projectPages = [
-  { path: '/projects/pet-health-management/', access: '新規登録で試せる' },
-  { path: '/projects/web-writing-tool/', access: 'ゲストで試せる' },
-  { path: '/projects/handmade-item-management/', access: 'ゲストで試せる' },
-  { path: '/projects/seo-intelligence-platform/', access: 'ゲストで試せる' },
+  '/projects/pet-health-management/',
+  '/projects/web-writing-tool/',
+  '/projects/handmade-item-management/',
+  '/projects/seo-intelligence-platform/',
 ];
+
+const demoLabel = '限定公開';
+const demoNote = 'デモは限定公開です。ご覧いただく方には個別にご案内しています。';
 
 test.describe('トップページの制作実績', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
   });
 
-  test('全作品のカードに画面・用途・デモの利用条件・詳細への導線がある', async ({ page }) => {
+  test('全作品のカードに画面・用途・デモの公開状態・詳細への導線がある', async ({ page }) => {
     const cards = page.locator('#projects .project-card');
 
     await expect(cards).toHaveCount(projectPages.length);
     for (const card of await cards.all()) {
       await expect(card.locator('.project-thumb')).toBeVisible();
       await expect(card.locator('.project-card__category')).not.toBeEmpty();
-      await expect(card.locator('.access-badge')).toHaveText(/で試せる$/);
+      await expect(card.locator('.access-badge')).toHaveText(demoLabel);
       await expect(card.getByText('詳細を見る')).toBeVisible();
     }
   });
@@ -53,19 +57,35 @@ test.describe('トップページの制作実績', () => {
 });
 
 test.describe('作品ページの冒頭', () => {
-  for (const { path, access } of projectPages) {
-    test(`${path} はデモの入口と利用条件を最初の画面に表示する`, async ({ page }) => {
+  for (const path of projectPages) {
+    test(`${path} はGitHub・設計資料の入口とデモの公開状態を最初の画面に表示する`, async ({ page }) => {
       await page.goto(path);
 
-      const demoLink = page.getByRole('link', { name: 'デモを試す' });
-      await expect(demoLink).toBeInViewport();
-      await expect(demoLink).toHaveAttribute('href', /^https:\/\//);
-      await expect(demoLink).toHaveAttribute('target', '_blank');
-      await expect(demoLink).toHaveAttribute('rel', /noreferrer/);
+      const hero = page.locator('.project-hero');
+      for (const name of ['GitHub', '設計資料']) {
+        const link = hero.getByRole('link', { name, exact: true });
+        await expect(link).toBeInViewport();
+        await expect(link).toHaveAttribute('href', /^https:\/\/github\.com\/Cat5Dog2\//);
+        await expect(link).toHaveAttribute('target', '_blank');
+        await expect(link).toHaveAttribute('rel', /noreferrer/);
+      }
 
-      await expect(page.locator('.project-hero .access-badge')).toHaveText(access);
-      await expect(page.getByRole('link', { name: 'GitHub', exact: true }).first()).toBeVisible();
-      await expect(page.getByRole('link', { name: '設計資料' })).toBeVisible();
+      await expect(hero.locator('.access-badge')).toHaveText(demoLabel);
+      await expect(hero.getByText(demoNote)).toBeInViewport();
+    });
+
+    test(`${path} の本文にある外部リンクはGitHubだけで、デモへ直接リンクしない`, async ({ page }) => {
+      await page.goto(path);
+
+      // 「//」で始まるリンクも見落とさないよう、属性の文字列ではなくブラウザが解決したURLで判定する
+      const externalHosts = await page.locator('main a[href]').evaluateAll((anchors) =>
+        anchors
+          .map((anchor) => new URL((anchor as HTMLAnchorElement).href))
+          .filter((url) => url.protocol.startsWith('http') && url.origin !== location.origin)
+          .map((url) => url.hostname),
+      );
+
+      expect(new Set(externalHosts)).toEqual(new Set(['github.com']));
     });
 
     test(`${path} の目次は本文の見出しへ移動できる`, async ({ page }) => {

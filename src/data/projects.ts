@@ -7,12 +7,10 @@ import handmadeQrScanSuccess from '../assets/portfolio/handmade/qr-scan-success.
 import webWritingArticleList from '../assets/portfolio/webwriting/article-list.png';
 import seoDashboard from '../assets/portfolio/seo/dashboard.png';
 
-/** デモの入口。ボタン付近とカードに、試す前に必要な手間を明示する */
-export type DemoAccess = 'guest' | 'signup';
-
-export const demoAccessLabels: Record<DemoAccess, string> = {
-  guest: 'ゲストで試せる',
-  signup: '新規登録で試せる',
+/** デモの公開状態。全作品で共通なので、カードと作品ページの表示が食い違わないよう1か所で持つ */
+export const demoAccess = {
+  label: '限定公開',
+  note: 'デモは限定公開です。ご覧いただく方には個別にご案内しています。',
 };
 
 /**
@@ -38,12 +36,6 @@ export type Project = {
   stack: string[];
   repo: string;
   docs: string;
-  demo: {
-    url: string;
-    access: DemoAccess;
-    /** 利用条件の補足。デモボタンの直下に表示する */
-    note: string;
-  };
   preview: ProjectPreview;
 };
 
@@ -56,15 +48,10 @@ export const projects: Project[] = [
     category: 'ペットの健康記録・通院管理',
     summary: 'ペットの健康記録や通院履歴を管理するWebアプリ。認証・画像保存・Azure運用設計・E2Eテストまで含めて開発しています。',
     role: '設計 / 実装 / CI/CD / 運用設計',
-    stage: 'Azure環境で公開中',
+    stage: 'Azure環境で稼働中',
     stack: ['ASP.NET Core MVC', 'Identity', 'EF Core', 'SQL Server', 'Azure', 'Playwright'],
     repo: 'https://github.com/Cat5Dog2/PetHealthManagement',
     docs: 'https://github.com/Cat5Dog2/PetHealthManagement/tree/main/docs',
-    demo: {
-      url: 'https://app-pethealth-prod-dkedakd8c0g2hza2.japanwest-01.azurewebsites.net/',
-      access: 'signup',
-      note: 'メールアドレスとパスワードで新規登録すると、確認メールなしですぐに使えます。初回アクセス時は表示まで時間がかかる場合があります。登録ユーザーと保存データは定期的に削除します。',
-    },
     preview: { kind: 'mobile', images: [petHealthRecordMenu, petHealthHealthLogList] },
   },
   {
@@ -73,17 +60,12 @@ export const projects: Project[] = [
     shortTitle: 'Web Writing Tool',
     slug: 'projects/web-writing-tool/',
     category: 'AI記事作成・WordPress投稿の支援',
-    summary: 'AI記事作成からWordPress投稿・Discord通知までをつなぐ制作支援ツール。Blazorと.NETで実装し、VPS上の本番環境で公開しています。',
+    summary: 'AI記事作成からWordPress投稿・Discord通知までをつなぐ制作支援ツール。Blazorと.NETで実装し、VPS上の本番環境で運用しています。',
     role: '要件整理 / 設計 / 開発基盤 / CI/CD / 本番デプロイ',
-    stage: 'VPS環境で公開中',
+    stage: 'VPS環境で稼働中',
     stack: ['Blazor Web App', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Docker', 'Caddy'],
     repo: 'https://github.com/Cat5Dog2/web-writing-tool',
     docs: 'https://github.com/Cat5Dog2/web-writing-tool/tree/main/docs',
-    demo: {
-      url: 'https://web-writing.cloud/login',
-      access: 'guest',
-      note: 'ログイン画面の「ゲストとして試す」から登録不要で使えます。生成・検索結果はサンプル応答で、外部APIへは接続しません。ゲストのデータは利用開始から8時間後に自動削除されます。',
-    },
     preview: { kind: 'desktop', image: webWritingArticleList },
   },
   {
@@ -94,15 +76,10 @@ export const projects: Project[] = [
     category: 'ハンドメイド作品の在庫・販売管理',
     summary: 'ハンドメイド作家向けの在庫・販売管理アプリ。QRコードで商品を識別し、販売状況・顧客別の購入履歴・ダッシュボードを確認できます。',
     role: 'プロダクト設計 / フロントエンド / API / Firebase設計',
-    stage: 'Firebase / GCP環境で公開中',
+    stage: 'Firebase / GCP環境で稼働中',
     stack: ['React', 'TypeScript', 'Vite', 'Express', 'Firebase', 'PWA'],
     repo: 'https://github.com/Cat5Dog2/Handmade_Item_Management',
     docs: 'https://github.com/Cat5Dog2/Handmade_Item_Management/tree/main/docs',
-    demo: {
-      url: 'https://fir-handmade-item-management.web.app/login',
-      access: 'guest',
-      note: 'ログイン画面の「ゲストとして試す」から登録不要で使えます。データは定期的にリセットします。',
-    },
     preview: { kind: 'mobile', images: [handmadeDashboard, handmadeQrScanSuccess] },
   },
   {
@@ -111,17 +88,12 @@ export const projects: Project[] = [
     shortTitle: 'SEO Intelligence',
     slug: 'projects/seo-intelligence-platform/',
     category: 'SEOのキーワード調査・分析',
-    summary: 'キーワード調査、競合・コンテンツ分析、順位監視、レポートをまとめるSEO分析基盤。Web・API・Workerの3プロセスを.NET 10で実装し、VPS上で公開しています。',
+    summary: 'キーワード調査、競合・コンテンツ分析、順位監視、レポートをまとめるSEO分析基盤。Web・API・Workerの3プロセスを.NET 10で実装し、VPS上で運用しています。',
     role: '要件定義 / ドメイン設計 / アーキテクチャ設計 / CI/CD',
-    stage: 'VPS環境で公開中',
+    stage: 'VPS環境で稼働中',
     stack: ['.NET 10', 'Blazor', 'Hangfire', 'PostgreSQL', 'Redis', 'Docker'],
     repo: 'https://github.com/Cat5Dog2/seo-intelligence-platform',
     docs: 'https://github.com/Cat5Dog2/seo-intelligence-platform/tree/main/docs',
-    demo: {
-      url: 'https://seo-intelligence.cloud/login',
-      access: 'guest',
-      note: 'ログイン画面の「登録不要でデモを試す」から使えます。デモはサンプルデータで動作し、外部APIへの接続やクレジットの消費はありません。セッションは1時間で終了します。',
-    },
     preview: { kind: 'desktop', image: seoDashboard },
   },
 ];

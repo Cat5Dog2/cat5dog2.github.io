@@ -6,12 +6,6 @@ import MetricCard from '../components/MetricCard.astro';
 import SkillOverview from '../components/SkillOverview.astro';
 import { projects } from '../data/projects';
 import { withBase } from '../utils/paths';
-
-const guestDemoCount = projects.filter((project) => project.demo.access === 'guest').length;
-const guestDemoNote =
-  guestDemoCount === projects.length
-    ? 'すべて登録不要のゲストログインで試せます'
-    : `うち${guestDemoCount}本は登録不要のゲストログインで試せます`;
 ---
 
 <BaseLayout>
@@ -60,8 +54,8 @@ const guestDemoNote =
       <div class="l-container metric-grid">
         <MetricCard
           value={`${projects.length}本`}
-          label="本番環境で公開中のWebアプリ"
-          note={`Azure App Service / Firebase + Cloud Run / VPS（Docker Compose）。${guestDemoNote}`}
+          label="本番環境で稼働中のWebアプリ"
+          note="Azure App Service / Firebase + Cloud Run / VPS（Docker Compose）。デモは限定公開です"
         />
         <MetricCard value="4/4" label="全リポジトリでCIを運用" note="GitHub Actionsで自動検証。3リポジトリは本番へのCDまで整備し、PetHealth・Web Writing ToolはPlaywright E2EもCIで実行" />
         <MetricCard value="docs/" label="要件・設計・テスト仕様を文書化" note="要件定義・基本設計・受け入れ条件を各リポジトリで公開" />
@@ -73,7 +67,7 @@ const guestDemoNote =
         <SectionHeading
           eyebrow="Projects"
           title="制作実績"
-          lead={`${projects.length}作品とも本番環境で公開中です。詳細ページでは、デモの入口・設計資料・技術判断を確認できます。`}
+          lead={`${projects.length}作品とも本番環境で稼働中です。詳細ページでは、画面・設計資料・技術判断を確認できます。`}
         />
         <div class="l-grid l-grid--2">
           {projects.map((project) => <ProjectCard project={project} />)}

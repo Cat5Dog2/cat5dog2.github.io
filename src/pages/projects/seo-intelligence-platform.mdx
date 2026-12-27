@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/ProjectLayout.astro
 title: "SEO Intelligence Platform"
-description: "キーワード調査、競合・コンテンツ分析、順位監視、レポートをまとめるSEO分析基盤。Web・API・Workerの3プロセスを.NET 10で実装し、VPS上で公開しています。"
+description: "キーワード調査、競合・コンテンツ分析、順位監視、レポートをまとめるSEO分析基盤。Web・API・Workerの3プロセスを.NET 10で実装し、VPS上で運用しています。"
 tags: [".NET 10", "ASP.NET Core", "Blazor Web App", "Hangfire", "PostgreSQL", "Redis", "Docker", "Clean Architecture"]
 ---
 
@@ -19,8 +19,8 @@ import SharedVpsDeployment from '../../components/SharedVpsDeployment.astro';
     'SEO実務で必要性を感じた分析ワークフローを題材に、要件と受け入れ条件を定義してから実装',
     '要件、API、DB、画面、非同期ジョブ、外部API、運用をdocs/として公開し、主要な技術判断をADRに記録',
     'Phase 1（MVP）からPhase 3までのIssueと受入テストを完了',
-    'Web・API・WorkerとPostgreSQL・RedisをDocker Composeで構成し、VPS上で公開。CI成功後、PRで承認したコミットを自動で本番へ反映',
-    '登録不要のゲストデモを用意し、外部APIを使わないサンプルデータで主要な操作を体験可能',
+    'Web・API・WorkerとPostgreSQL・RedisをDocker Composeで構成し、VPS上で運用。CI成功後、PRで承認したコミットを自動で本番へ反映',
+    '登録不要のゲストデモを実装。外部APIは使わず、サンプルデータで主要な操作が動く設計',
   ]}
   evidence={[
     {
@@ -111,7 +111,7 @@ SEO実務で必要性を感じた、キーワードの探索から優先度付�
 
 ## ゲストデモの設計
 
-公開環境で誰でも試せるように、ゲストデモはWebアプリのメモリ内だけで完結させています。
+登録不要で使えるゲストデモは、Webアプリのメモリ内だけで完結させています。
 
 - ゲストではIdentityユーザーや業務データを作らず、内部API・Worker・外部APIへは接続しない。ラッコキーワードAPIのクレジットも消費しない
 - ログインのPOSTにはCSRF検証とレート制限を適用し、ゲストには管理者ロールを付与しない。管理画面とパスワード変更はサーバー側で拒否する

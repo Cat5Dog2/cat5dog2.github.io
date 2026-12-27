@@ -515,7 +515,7 @@
     line-height: 1.4;
   }
 
-  /* デモを試す前に必要な手間（登録不要か、新規登録が必要か）を色と文言の両方で示す */
+  /* デモの公開状態を示すバッジ */
   .access-badge {
     display: inline-block;
     border-radius: 999px;
@@ -524,14 +524,6 @@
     font-weight: 900;
     line-height: 1.2;
     white-space: nowrap;
-  }
-
-  .access-badge--guest {
-    background: #dcfce7;
-    color: #166534;
-  }
-
-  .access-badge--signup {
     background: #fef3c7;
     color: #92400e;
   }
